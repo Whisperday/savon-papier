@@ -1,832 +1,752 @@
-```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صابون الورق المحمول على شكل زهور - 100 حبة | عرض خاص مراكش</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cairo & Tajawal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        tajawal: ['Tajawal', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            teal: '#0d9488',
-                            lightTeal: '#ccfbf1',
-                            pink: '#f472b6',
-                            softPink: '#fce7f3',
-                            mint: '#a7f3d0',
-                            sky: '#bae6fd',
-                            dark: '#0f172a'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-        .btn-pulse {
-            animation: pulse-ring 2s infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: float 3.5s ease-in-out infinite;
-        }
-        .bubble-bg {
-            background-image: radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.12) 0%, transparent 25%),
-                              radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 30%),
-                              radial-gradient(circle at 50% 80%, rgba(52, 211, 153, 0.12) 0%, transparent 30%);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صابون الورق المحمول على شكل زهور - 100 حبة | عرض خاص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .product-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .product-hero {
+        grid-template-columns: 1.05fr 1fr;
+        padding: 28px;
+        gap: 32px;
+      }
+    }
+
+    .gallery-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .main-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      touch-action: pan-y;
+    }
+
+    .main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+    }
+
+    .img-caption {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 0;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      transition: all 0.2s ease;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .product-info h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .price-box {
+      background: var(--accent-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .new-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .old-price {
+      font-size: 1.15rem;
+      color: #64748b;
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    .pack-note {
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .delivery-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .delivery-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.99);
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .feature-item h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .summary-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .whatsapp-btn {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      transition: background 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .sticky-price {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .sticky-price span {
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .sticky-btn {
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
 </head>
-<body class="pb-24 md:pb-0 selection:bg-teal-200 selection:text-teal-900">
+<body>
+  <div class="topbar">
+    عرض لفترة محدودة: علبة 100 حبة بـ 9 دراهم فقط عوض 17 درهم • التوصيل داخل مراكش بـ 10 دراهم
+  </div>
 
-    <!-- 1. Top Announcement Bar -->
-    <div class="bg-gradient-to-l from-teal-700 via-emerald-600 to-teal-700 text-white text-center py-2.5 px-3 text-xs sm:text-sm font-bold sticky top-0 z-50 shadow-md">
-        <div class="max-w-4xl mx-auto flex items-center justify-center gap-2">
-            <span class="animate-bounce">🔥</span>
-            <span>عرض خاص لسكان مراكش: <span class="bg-yellow-400 text-slate-900 px-2 py-0.5 rounded-full mx-1 font-extrabold">9 دراهم فقط</span> بدل 17 درهم + توصيل سريع بـ 10 دراهم والدفع عند الاستلام!</span>
+  <main class="container">
+    <section class="product-hero">
+      <div class="gallery-box">
+        <div class="main-img-wrap" id="swipeBox">
+          <span class="badge-discount">خصم 47%</span>
+          <img
+            id="mainProductImg"
+            src="c22baa7545c74eb09b7202763fbcbd36-goods.avif"
+            alt="صابون الورق المحمول على شكل زهور - 100 حبة"
+          />
         </div>
-    </div>
-
-    <!-- Header / Brand Bar -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-slate-100">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-pink-400 flex items-center justify-center text-white shadow-sm">
-                    <i class="fa-solid fa-spa text-lg"></i>
-                </div>
-                <div>
-                    <span class="font-extrabold text-base sm:text-lg text-slate-800 block leading-tight">فريش بيتالز <span class="text-teal-600">مراكش</span></span>
-                    <span class="text-[11px] text-slate-500 font-tajawal">منتجات عملية للحياة اليومية</span>
-                </div>
-            </div>
-            <div class="flex items-center gap-2">
-                <a href="https://wa.me/212664280883?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84" target="_blank" class="flex items-center gap-1.5 bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span dir="ltr">0664280883</span>
-                </a>
-            </div>
+        <div class="img-caption" id="imgCaption">
+          رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور.
         </div>
-    </header>
-
-    <!-- 2. Hero Section -->
-    <section class="bubble-bg pt-6 pb-10 sm:py-12 px-4">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <!-- Right Column: Visual Product Showcase -->
-            <div class="lg:col-span-6 order-1">
-                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border border-slate-100 relative overflow-hidden">
-                    <!-- Discount Badge -->
-                    <div class="absolute top-4 right-4 z-10 bg-rose-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-lg transform rotate-2">
-                        تخفيض 47%- 🔥
-                    </div>
-                    <!-- 100 Sheets Badge -->
-                    <div class="absolute top-4 left-4 z-10 bg-teal-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-md">
-                        100 ورقة صابون 🌸
-                    </div>
-
-                    <!-- Interactive Gallery Switcher (Realistic Visual Mockups + Upload/Preview Switcher) -->
-                    <div id="mainVisualContainer" class="relative rounded-2xl bg-gradient-to-b from-sky-50 via-pink-50/50 to-emerald-50 aspect-square flex flex-col items-center justify-center p-4 overflow-hidden border border-slate-100">
-                        <!-- Slide 1: Pouch & Flower Petals Illustration -->
-                        <div id="slide-1" class="visual-slide w-full h-full flex flex-col items-center justify-center transition-all duration-300">
-                            <svg viewBox="0 0 360 340" class="w-full h-full max-h-[310px] drop-shadow-md animate-float" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Background soft glow -->
-                                <circle cx="180" cy="170" r="135" fill="#ffffff" opacity="0.75"/>
-                                <!-- Resealable Zip-lock Pouch -->
-                                <rect x="85" y="35" width="190" height="245" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
-                                <rect x="92" y="42" width="176" height="231" rx="18" fill="#ffffff" opacity="0.9"/>
-                                <!-- Zip-lock seal lines -->
-                                <line x1="88" y1="64" x2="272" y2="64" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 3"/>
-                                <line x1="88" y1="71" x2="272" y2="71" stroke="#cbd5e1" stroke-width="2"/>
-                                
-                                <!-- Pink Flower Petals inside pouch -->
-                                <g transform="translate(135, 115)">
-                                    <path d="M0,-22 C8,-22 12,-12 20,-10 C26,-8 26,4 18,9 C22,18 14,25 6,20 C0,26 -10,24 -12,15 C-22,16 -26,6 -19,-1 C-24,-10 -16,-19 -7,-15 C-5,-20 -3,-22 0,-22 Z" fill="#f9a8d4" stroke="#f472b6" stroke-width="1.5"/>
-                                    <path d="M18,14 C26,14 30,24 38,26 C44,28 44,40 36,45 C40,54 32,61 24,56 C18,62 8,60 6,51 C-4,52 -8,42 -1,35 C-6,26 2,17 11,21 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
-                                    <path d="M-12,24 C-4,24 0,34 8,36 C14,38 14,50 6,55 C10,64 2,71 -6,66 C-12,72 -22,70 -24,61 C-34,62 -38,52 -31,45 C-36,36 -28,27 -19,31 Z" fill="#f472b6" opacity="0.85"/>
-                                </g>
-                                <!-- Sky Blue Flower Petals inside pouch -->
-                                <g transform="translate(215, 120)">
-                                    <path d="M0,-22 C8,-22 12,-12 20,-10 C26,-8 26,4 18,9 C22,18 14,25 6,20 C0,26 -10,24 -12,15 C-22,16 -26,6 -19,-1 C-24,-10 -16,-19 -7,-15 Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="1.5"/>
-                                    <path d="M-15,20 C-7,20 -3,30 5,32 C11,34 11,46 3,51 C7,60 -1,67 -9,62 C-15,68 -25,66 -27,57 C-37,58 -41,48 -34,41 C-39,32 -31,23 -22,27 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
-                                    <path d="M10,28 C18,28 22,38 30,40 C36,42 36,54 28,59 C32,68 24,75 16,70 C10,76 0,74 -2,65 C-12,66 -16,56 -9,49 C-14,40 -6,31 3,35 Z" fill="#38bdf8" opacity="0.85"/>
-                                </g>
-                                <!-- Mint Green Flower Petals at bottom of pouch -->
-                                <g transform="translate(175, 215)">
-                                    <path d="M-30,-10 C-22,-10 -18,0 -10,2 C-4,4 -4,16 -12,21 C-8,30 -16,37 -24,32 C-30,38 -40,36 -42,27 C-52,28 -56,18 -49,11 C-54,2 -46,-7 -37,-3 Z" fill="#86efac" stroke="#34d399" stroke-width="1.5"/>
-                                    <path d="M15,-8 C23,-8 27,2 35,4 C41,6 41,18 33,23 C37,32 29,39 21,34 C15,40 5,38 3,29 C-7,30 -11,20 -4,13 C-9,4 -1,-5 8,-1 Z" fill="#bbf7d0" stroke="#34d399" stroke-width="1.5"/>
-                                    <path d="M-5,8 C3,8 7,18 15,20 C21,22 21,34 13,39 C17,48 9,55 1,50 C-5,56 -15,54 -17,45 C-27,46 -31,36 -24,29 C-29,20 -21,11 -12,15 Z" fill="#6ee7b7" stroke="#10b981" stroke-width="1.5"/>
-                                </g>
-
-                                <!-- Floating Soap Bubbles -->
-                                <circle cx="62" cy="110" r="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" opacity="0.8"/>
-                                <circle cx="58" cy="105" r="4" fill="#ffffff"/>
-                                <circle cx="300" cy="95" r="18" fill="#fce7f3" stroke="#f472b6" stroke-width="1.5" opacity="0.8"/>
-                                <circle cx="294" cy="89" r="5" fill="#ffffff"/>
-                                <circle cx="295" cy="240" r="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" opacity="0.85"/>
-                                <circle cx="65" cy="235" r="16" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" opacity="0.85"/>
-
-                                <!-- Label Badge at Bottom -->
-                                <rect x="95" y="288" width="170" height="36" rx="18" fill="#0d9488"/>
-                                <text x="180" y="311" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="bold" font-size="14">100 ورقة صابون زهرية 🌸</text>
-                            </svg>
-                        </div>
-
-                        <!-- Slide 2: Foam & Water Demo Visual -->
-                        <div id="slide-2" class="visual-slide hidden w-full h-full flex flex-col items-center justify-center text-center p-4">
-                            <div class="relative w-56 h-56 rounded-full bg-gradient-to-tr from-teal-100 via-white to-sky-100 flex items-center justify-center shadow-inner border-4 border-white mb-3">
-                                <!-- Foam clouds -->
-                                <div class="absolute inset-0 flex items-center justify-center">
-                                    <div class="w-36 h-36 bg-white rounded-full shadow-md opacity-95 flex items-center justify-center relative">
-                                        <!-- Green flower petal melting -->
-                                        <svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow">
-                                            <path d="M50,15 C60,15 65,28 76,31 C85,34 85,49 74,56 C79,68 68,78 58,71 C50,79 36,76 33,64 C20,66 14,52 24,42 C17,30 28,18 40,24 Z" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-                                        </svg>
-                                        <!-- Bubbles around -->
-                                        <span class="w-8 h-8 rounded-full bg-white border border-sky-200 shadow-sm absolute -top-3 right-4"></span>
-                                        <span class="w-10 h-10 rounded-full bg-white border border-teal-200 shadow-sm absolute -bottom-2 left-3"></span>
-                                        <span class="w-6 h-6 rounded-full bg-white border border-pink-200 shadow-sm absolute top-4 -left-3"></span>
-                                        <span class="w-7 h-7 rounded-full bg-white border border-sky-200 shadow-sm absolute bottom-3 -right-2"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="bg-teal-600 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow">رغوة كثيفة وناعمة في 3 ثواني فقط! 🫧</span>
-                        </div>
-
-                        <!-- Slide 3: Pocket & Travel Convenience Visual -->
-                        <div id="slide-3" class="visual-slide hidden w-full h-full flex flex-col items-center justify-center text-center p-4">
-                            <div class="grid grid-cols-2 gap-3 w-full max-w-xs">
-                                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-pink-100 flex flex-col items-center">
-                                    <div class="w-11 h-11 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-2">
-                                        <i class="fa-solid fa-bag-shopping"></i>
-                                    </div>
-                                    <span class="font-bold text-xs text-slate-800">فالصاك أو الجيب</span>
-                                    <span class="text-[11px] text-slate-500">خفيف بزاف وماكياخدش البلاصة</span>
-                                </div>
-                                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-sky-100 flex flex-col items-center">
-                                    <div class="w-11 h-11 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-2">
-                                        <i class="fa-solid fa-graduation-cap"></i>
-                                    </div>
-                                    <span class="font-bold text-xs text-slate-800">المدرسة والجامعة</span>
-                                    <span class="text-[11px] text-slate-500">آمن وصحي للتلاميذ والطلبة</span>
-                                </div>
-                                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-emerald-100 flex flex-col items-center">
-                                    <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-2">
-                                        <i class="fa-solid fa-car-side"></i>
-                                    </div>
-                                    <span class="font-bold text-xs text-slate-800">السفر والطوموبيل</span>
-                                    <span class="text-[11px] text-slate-500">ديما واجد فينما وقفتي</span>
-                                </div>
-                                <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-amber-100 flex flex-col items-center">
-                                    <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-2">
-                                        <i class="fa-solid fa-utensils"></i>
-                                    </div>
-                                    <span class="font-bold text-xs text-slate-800">المطاعم والخرجات</span>
-                                    <span class="text-[11px] text-slate-500">نظافة مضمونة بلا صابون مشترك</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Thumbnail Tabs -->
-                    <div class="grid grid-cols-3 gap-2.5 mt-3">
-                        <button type="button" onclick="switchSlide(1)" id="tab-1" class="slide-tab border-2 border-teal-600 bg-teal-50 rounded-xl p-2 text-center transition">
-                            <span class="block text-base">🌸</span>
-                            <span class="text-[11px] font-bold text-teal-800">الكيس (100 حبة)</span>
-                        </button>
-                        <button type="button" onclick="switchSlide(2)" id="tab-2" class="slide-tab border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl p-2 text-center transition">
-                            <span class="block text-base">🫧</span>
-                            <span class="text-[11px] font-bold text-slate-700">الرغوة الفورية</span>
-                        </button>
-                        <button type="button" onclick="switchSlide(3)" id="tab-3" class="slide-tab border border-slate-200 bg-slate-50 hover:bg-slate-100 rounded-xl p-2 text-center transition">
-                            <span class="block text-base">🎒</span>
-                            <span class="text-[11px] font-bold text-slate-700">فين كتستعملو</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Left Column: Copywriting, Price & CTA -->
-            <div class="lg:col-span-6 order-2 space-y-5">
-                <div class="inline-flex items-center gap-2 bg-pink-100 text-pink-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">
-                    <span>✨ الحل الذكي للنظافة خارج البيت</span>
-                </div>
-
-                <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug">
-                    نظافة وانتعاش في جيبك فينما مشيتي! <span class="text-teal-600">صابون الورق المحمول على شكل زهور</span> 🌸
-                </h1>
-
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-tajawal">
-                    تهنى من الصابون المشترك فالمرافق العامة ولا تبقى بلا صابون فالسفر، الخدمة، أو المدرسة! كيس أنيق ومحكم الإغلاق فيه <strong class="text-slate-800">100 ورقة صابون ملونة</strong> على شكل زهور رقيقة، كتذوب فالثانية مع الماء وكتعطي رغوة كثيفة وريحة منعشة.
-                </p>
-
-                <!-- Price Box -->
-                <div class="bg-white border-2 border-teal-500/30 rounded-2xl p-4 sm:p-5 shadow-md">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs text-slate-500 font-bold block mb-1">ثمن العلبة (100 حبة):</span>
-                            <div class="flex items-baseline gap-3">
-                                <span class="text-3xl sm:text-4xl font-black text-teal-600">9 درهم</span>
-                                <span class="text-lg sm:text-xl text-slate-400 line-through font-bold">17 درهم</span>
-                                <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-lg">وفر 8 دراهم!</span>
-                            </div>
-                        </div>
-                        <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-right">
-                            <span class="text-xs font-bold text-amber-800 block">🚚 التوصيل داخل مراكش:</span>
-                            <span class="text-sm font-black text-amber-900">10 دراهم فقط</span>
-                        </div>
-                    </div>
-
-                    <!-- Countdown Urgency -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
-                        <span class="text-rose-600 font-bold flex items-center gap-1.5">
-                            <i class="fa-solid fa-fire-flame-curved"></i>
-                            الكمية محدودة بهذا الثمن! ينتهي العرض خلال:
-                        </span>
-                        <div id="countdown" class="font-mono font-extrabold bg-slate-900 text-white px-2.5 py-1 rounded-lg tracking-wider" dir="ltr">
-                            02:45:19
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Primary CTA Button -->
-                <div class="space-y-2.5">
-                    <a href="#order-form" class="btn-pulse w-full bg-gradient-to-l from-teal-600 to-emerald-500 hover:from-teal-700 hover:to-emerald-600 text-white font-black text-lg sm:text-xl py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition transform active:scale-98">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <span>اطلب الآن - الدفع عند الاستلام</span>
-                    </a>
-                    <div class="flex items-center justify-center gap-4 text-xs text-slate-500 font-bold">
-                        <span class="flex items-center gap-1"><i class="fa-solid fa-shield-halved text-teal-600"></i> كتخلص حتى كتوصل بالطلبية</span>
-                        <span class="flex items-center gap-1"><i class="fa-solid fa-truck-fast text-teal-600"></i> توصيل سريع في مراكش</span>
-                    </div>
-                </div>
-            </div>
+        <div class="thumbs">
+          <button
+            type="button"
+            class="thumb-btn active"
+            data-src="c22baa7545c74eb09b7202763fbcbd36-goods.avif"
+            data-caption="رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور."
+            aria-label="صورة 1"
+          >
+            <img src="c22baa7545c74eb09b7202763fbcbd36-goods.avif" alt="استعمال الصابون ورغوته" />
+          </button>
+          <button
+            type="button"
+            class="thumb-btn"
+            data-src="ab9e5c0124b244648eba203c3baa1ac4-goods.avif"
+            data-caption="قطعة صابون ورقية واحدة تكفي لغسل اليدين تحت الماء الجاري بسهولة."
+            aria-label="صورة 2"
+          >
+            <img src="ab9e5c0124b244648eba203c3baa1ac4-goods.avif" alt="شريحة صابون تحت الماء" />
+          </button>
+          <button
+            type="button"
+            class="thumb-btn"
+            data-src="7505da7e036540a5969d7430d0ba632b-goods.avif"
+            data-caption="حجم خفيف وعملي يرافقك في حقيبة اليد أو الجيب أو أثناء السفر."
+            aria-label="صورة 3"
+          >
+            <img src="7505da7e036540a5969d7430d0ba632b-goods.avif" alt="علبة الصابون المحمول" />
+          </button>
         </div>
+      </div>
+
+      <div class="product-info">
+        <h1>صابون الورق المحمول على شكل زهور (100 حبة)</h1>
+        <p class="subtitle">
+          شرائح صابون رقيقة وخفيفة على شكل وردات بألوان مبهجة، مصممة لتكون معك أينما ذهبت: في العمل، المدرسة، السفر، أو الرحلات اليومية، تذوب فوراً بالماء وتعطي رغوة ناعمة ونظافة سريعة.
+        </p>
+
+        <div class="price-box">
+          <span class="new-price">9 دراهم</span>
+          <span class="old-price">17 درهم</span>
+          <div class="pack-note">الثمن خاص بعلبة واحدة تحتوي على 100 حبة صابون</div>
+        </div>
+
+        <div class="delivery-strip">
+          <div class="delivery-pill">🚚 توصيل مراكش: 10 دراهم</div>
+          <div class="delivery-pill">💵 الدفع عند الاستلام</div>
+        </div>
+
+        <a href="#order-form" class="cta-btn">اطلب الآن عبر الواتساب</a>
+      </div>
     </section>
 
-    <!-- 3. Interactive "جرب كيف كيذوب فـ 3 ثواني" -->
-    <section class="py-10 px-4 bg-white border-y border-slate-100">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-8">
-                <span class="text-teal-600 font-bold text-xs sm:text-sm bg-teal-50 px-3 py-1 rounded-full">طريقة الاستعمال السحرية</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">كيفاش كيخدم فـ 3 ثواني؟ 🫧</h2>
-                <p class="text-slate-500 text-sm mt-1">ورقة وحدة صغيرة كافية باش تغسل يديك مزيان وتخليهم نقيين</p>
-            </div>
-
-            <!-- Interactive 3-Step Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Step 1 -->
-                <div class="bg-pink-50/60 border border-pink-100 rounded-2xl p-5 text-center relative hover:shadow-md transition">
-                    <div class="w-9 h-9 rounded-full bg-pink-500 text-white font-black flex items-center justify-center mx-auto mb-3 shadow">1</div>
-                    <div class="text-3xl mb-2">🖐️🌸</div>
-                    <h3 class="font-extrabold text-slate-800 text-base mb-1">خد ورقة وحدة بأيد ناشفة</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal">حل الكيس وخد زهرة وحدة من الصابون وحطها فكف يدك (تأكد يديك يكونو ناشفين قبل ما تقيس الكيس).</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-5 text-center relative hover:shadow-md transition">
-                    <div class="w-9 h-9 rounded-full bg-sky-500 text-white font-black flex items-center justify-center mx-auto mb-3 shadow">2</div>
-                    <div class="text-3xl mb-2">💧✨</div>
-                    <h3 class="font-extrabold text-slate-800 text-base mb-1">زيد شوية ديال الماء</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal">غير قطرات قليلة ديال الماء كافية باش تذوب الورقة فالبلاصة بلا ما تخلي حتى أثر.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5 text-center relative hover:shadow-md transition">
-                    <div class="w-9 h-9 rounded-full bg-emerald-500 text-white font-black flex items-center justify-center mx-auto mb-3 shadow">3</div>
-                    <div class="text-3xl mb-2">🫧🌿</div>
-                    <h3 class="font-extrabold text-slate-800 text-base mb-1">فرك يديك وتمتع بالرغوة</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal">غادي تعطيك رغوة كثيفة وناعمة كتنظف وتعقم اليدين وكتخلي ريحة منعشة وزوينة بزاف.</p>
-                </div>
-            </div>
-
-            <!-- Interactive Try-It Simulator Button -->
-            <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div id="simIcon" class="w-12 h-12 rounded-2xl bg-pink-100 text-2xl flex items-center justify-center transition-all duration-500">🌸</div>
-                    <div>
-                        <h4 id="simTitle" class="font-bold text-slate-800 text-sm sm:text-base">محاكاة تفاعلية: جرب كيف كتذوب الورقة!</h4>
-                        <p id="simDesc" class="text-xs text-slate-500">اضغط على الزر باش تشوف النتيجة</p>
-                    </div>
-                </div>
-                <button type="button" onclick="simulateWash()" id="simBtn" class="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-sm">
-                    💧 زيد الماء وشوف الرغوة
-                </button>
-            </div>
+    <section class="section-card">
+      <h2 class="section-title">علاش غادي يعجبك هاد الصابون؟</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3>🎒 سهل الحمل في كل مكان</h3>
+          <p>خفيف وما كياخدش حيز؛ كيدخل بسهولة فالجيب، صاك اليد، أو حقيبة السفر بلا خوف من التسرب.</p>
         </div>
+        <div class="feature-item">
+          <h3>🌸 شكل زهور ورغوة عملية</h3>
+          <p>100 شريحة على شكل زهور في العلبة؛ تهز حبة وحدة في يدك وتغسل بيها بلا ما تهز صابونة كاملة.</p>
+        </div>
+        <div class="feature-item">
+          <h3>💧 يذوب بسرعة مع الماء</h3>
+          <p>بمجرد ملامسة الماء والشروع في فرك اليدين كيعطي رغوة كافية لتنظيف اليدين وإزالة الأوساخ.</p>
+        </div>
+        <div class="feature-item">
+          <h3>💰 اقتصادي ومناسب للجميع</h3>
+          <p>100 حبة بـ 9 دراهم فقط بعد الخصم عوض 17 درهم، مثالي للاستعمال اليومي وللأطفال والكبار.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. Why You Need It (المميزات والفوائد) -->
-    <section class="py-10 px-4 max-w-5xl mx-auto">
-        <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">علاش خاص هاد الصابون يكون ديما معاك؟ 🌟</h2>
-            <p class="text-slate-500 text-sm mt-1">عملي، اقتصادي، وصحي ليك ولوليداتك</p>
+    <section class="section-card">
+      <h2 class="section-title">طريقة الاستعمال في 3 خطوات</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">الخطوة 1</span>
+          <p>تأكد أن يديك جافتين وخذ شريحة صابون واحدة من العلبة.</p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-feather-pointed"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">خفيف وصغير فالجيب</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">ما كياخد حتى مساحة فالصاك، البوشيط، أو الطوموبيل. ديما معاك فينما مشيتي.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-layer-group"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">100 ورقة اقتصادية</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">علبة وحدة فيها 100 غسلة كاملة بـ 9 دراهم فقط! يعني أقل من 10 سنتيم للغسلة.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-hand-sparkles"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">صحي 100% واستعمال شخصي</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">تجنب الجراثيم ديال الصابون المشترك فالمقاهي، المطاعم، والمرافق العمومية.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-child-reaching"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">مثالي للتلاميذ فالمدرسة</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">شكل الزهور والألوان الزاهية كتشجع الوليدات يغسلو يديهم ديما فالمدرسة قبل الماكلة.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">كيس محكم الإغلاق (Zip-Lock)</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">كيسد بإحكام باش يحافظ على الأوراق ناشفة ونقية وريحتها زوينة لأطول مدة.</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 text-lg">
-                    <i class="fa-solid fa-plane-departure"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base mb-1">رفيق السفر والنزهات</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 font-tajawal leading-relaxed">بلا ما تهز قرعة صابون سائل ثقيلة وتخاف تهرق ليك فالحقيبة ديالك.</p>
-                </div>
-            </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 2</span>
+          <p>أضف القليل من الماء وافرك يديك جيداً حتى تتكون رغوة ناعمة.</p>
         </div>
+        <div class="step-box">
+          <span class="step-num">الخطوة 3</span>
+          <p>اشطف يديك بالماء النظيف واستمتع بانتعاش سريع أينما كنت.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 5. Customer Reviews (آراء الزبناء في مراكش) -->
-    <section class="py-10 px-4 bg-teal-900 text-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-1 text-yellow-400 text-sm mb-2">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <span class="text-white font-bold mr-1">(4.9/5 من زبناء مراكش)</span>
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-black">شنو قالو الناس اللي جربوه فمراكش؟ 💬</h2>
-            </div>
+    <section class="section-card" id="order-form">
+      <h2 class="section-title">عمر معلوماتك للطلب (الدفع عند الاستلام)</h2>
+      <form id="whatsappOrderForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="customerName">الاسم الكامل *</label>
+            <input type="text" id="customerName" name="customerName" placeholder="مثال: ياسين العلوي" required />
+          </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-teal-800/70 border border-teal-700 p-5 rounded-2xl">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-sm">سلمى ب. - جليز</span>
-                        <span class="text-yellow-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-teal-100 font-tajawal leading-relaxed">"خديت 3 علبات ليا ولوليداتي للمدرسة، الصراحة عملي بزاف وكيدير رغوة زوينة وريحتو غزالة. التوصيل وصلني فنفس النهار!"</p>
-                </div>
+          <div class="field">
+            <label for="customerPhone">رقم الهاتف *</label>
+            <input type="tel" id="customerPhone" name="customerPhone" placeholder="مثال: 06XXXXXXXX" required />
+          </div>
 
-                <div class="bg-teal-800/70 border border-teal-700 p-5 rounded-2xl">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-sm">يوسف م. - الداوديات</span>
-                        <span class="text-yellow-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-teal-100 font-tajawal leading-relaxed">"كنخليه ديما فطوموبيلتي، فينما وقفت فشي بلاصة كنغسل يدي بكل راحة. ثمن 9 دراهم راه همزة صراحة."</p>
-                </div>
+          <div class="field">
+            <label for="neighborhood">الحي / المنطقة في مراكش *</label>
+            <input type="text" id="neighborhood" name="neighborhood" placeholder="مثال: جليز، المنارة، المسيرة..." required />
+          </div>
 
-                <div class="bg-teal-800/70 border border-teal-700 p-5 rounded-2xl">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-sm">خديجة ر. - المسيرة</span>
-                        <span class="text-yellow-400 text-xs">★★★★★</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-teal-100 font-tajawal leading-relaxed">"زوين بزاف وصغير كيدخل فالبوشيط الصغير، وملي كتزيد الماء كيذوب دغيا. شكراً على حسن التعامل."</p>
-                </div>
-            </div>
+          <div class="field">
+            <label for="quantity">عدد العلب (العلبة = 100 حبة)</label>
+            <select id="quantity" name="quantity">
+              <option value="1" selected>1 علبة (100 حبة) - 9 دراهم</option>
+              <option value="2">2 علب (200 حبة) - 18 درهم</option>
+              <option value="3">3 علب (300 حبة) - 27 درهم</option>
+              <option value="4">4 علب (400 حبة) - 36 درهم</option>
+              <option value="5">5 علب (500 حبة) - 45 درهم</option>
+            </select>
+          </div>
         </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>ثمن العلب:</span>
+            <span id="itemsTotalText">9 دراهم</span>
+          </div>
+          <div class="summary-row">
+            <span>التوصيل داخل مراكش:</span>
+            <span id="deliveryText">10 دراهم</span>
+          </div>
+          <div class="summary-total">
+            <span>المجموع الإجمالي:</span>
+            <span id="grandTotalText">19 درهم</span>
+          </div>
+        </div>
+
+        <button type="submit" class="whatsapp-btn">
+          تأكيد الطلب عبر الواتساب (0664280883)
+        </button>
+      </form>
     </section>
 
-    <!-- 6. Order Form Section (اطلب الآن - الدفع عند الاستلام) -->
-    <section id="order-form" class="py-12 px-4 bubble-bg">
-        <div class="max-w-xl mx-auto">
-            <div class="bg-white rounded-3xl shadow-2xl border-2 border-teal-500 overflow-hidden">
-                <!-- Form Header -->
-                <div class="bg-gradient-to-l from-teal-600 to-emerald-600 text-white p-5 text-center">
-                    <span class="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">الدفع نقداً عند الاستلام 🤝</span>
-                    <h2 class="text-xl sm:text-2xl font-black">عمر المعلومات ديالك باش نرسلوا ليك الطلبية</h2>
-                    <p class="text-xs sm:text-sm text-teal-100 mt-1">التوصيل السريع داخل مدينة مراكش بـ 10 دراهم فقط 🚚</p>
-                </div>
+    <p class="footer-note">
+      للتواصل المباشر والاستفسار: 0664280883 • التوصيل داخل مراكش بـ 10 دراهم
+    </p>
+  </main>
 
-                <!-- Form Body -->
-                <form id="codForm" class="p-5 sm:p-7 space-y-4">
-                    <!-- Quantity Selector -->
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-2">1. اختر الكمية اللي بغيتي:</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="qtyOptions">
-                            <button type="button" onclick="selectQty(1)" data-qty="1" class="qty-btn border-2 border-teal-600 bg-teal-50 rounded-xl p-2.5 text-center transition">
-                                <span class="block font-black text-slate-900 text-sm">1 علبة</span>
-                                <span class="block text-xs font-bold text-teal-700">9 درهم</span>
-                                <span class="block text-[10px] text-slate-500">(100 حبة)</span>
-                            </button>
-                            <button type="button" onclick="selectQty(2)" data-qty="2" class="qty-btn border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-2.5 text-center transition">
-                                <span class="block font-black text-slate-900 text-sm">2 علب</span>
-                                <span class="block text-xs font-bold text-teal-700">18 درهم</span>
-                                <span class="block text-[10px] text-slate-500">(200 حبة)</span>
-                            </button>
-                            <button type="button" onclick="selectQty(3)" data-qty="3" class="qty-btn border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-2.5 text-center transition relative">
-                                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">الأكثر طلباً</span>
-                                <span class="block font-black text-slate-900 text-sm">3 علب</span>
-                                <span class="block text-xs font-bold text-teal-700">27 درهم</span>
-                                <span class="block text-[10px] text-slate-500">(300 حبة)</span>
-                            </button>
-                            <button type="button" onclick="selectQty(5)" data-qty="5" class="qty-btn border border-slate-200 bg-white hover:bg-slate-50 rounded-xl p-2.5 text-center transition">
-                                <span class="block font-black text-slate-900 text-sm">5 علب</span>
-                                <span class="block text-xs font-bold text-teal-700">45 درهم</span>
-                                <span class="block text-[10px] text-slate-500">(500 حبة)</span>
-                            </button>
-                        </div>
-                        <!-- Custom quantity adjuster -->
-                        <div class="mt-2.5 flex items-center justify-between bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold text-slate-600">أو حدد العدد بالضبط:</span>
-                            <div class="flex items-center gap-3">
-                                <button type="button" onclick="changeQty(-1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-slate-700 hover:bg-slate-100 flex items-center justify-center">-</button>
-                                <span id="qtyDisplay" class="font-black text-base text-slate-900 w-6 text-center">1</span>
-                                <button type="button" onclick="changeQty(1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-slate-700 hover:bg-slate-100 flex items-center justify-center">+</button>
-                            </div>
-                        </div>
-                    </div>
+  <div class="sticky-bar">
+    <div class="sticky-price">100 حبة بـ <span>9 دراهم</span></div>
+    <a href="#order-form" class="sticky-btn">اطلب الآن</a>
+  </div>
 
-                    <!-- Customer Details -->
-                    <div>
-                        <label for="customerName" class="block text-sm font-bold text-slate-800 mb-1">2. الاسم الكامل <span class="text-rose-500">*</span></label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
-                            <input type="text" id="customerName" required placeholder="مثال: محمد العلوي" class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none text-sm transition">
-                        </div>
-                    </div>
+  <script>
+    (function () {
+      const UNIT_PRICE = 9;
+      const DELIVERY_FEE = 10;
+      const WHATSAPP_NUMBER = "212664280883";
 
-                    <div>
-                        <label for="customerPhone" class="block text-sm font-bold text-slate-800 mb-1">3. رقم الهاتف (واتساب أو اتصال) <span class="text-rose-500">*</span></label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400"><i class="fa-solid fa-phone"></i></span>
-                            <input type="tel" id="customerPhone" required placeholder="06XXXXXXXX" dir="ltr" class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none text-sm text-right transition">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="customerAddress" class="block text-sm font-bold text-slate-800 mb-1">4. الحي أو العنوان في مراكش <span class="text-rose-500">*</span></label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400"><i class="fa-solid fa-location-dot"></i></span>
-                            <input type="text" id="customerAddress" required placeholder="مثال: جليز، الداوديات، المسيرة، سيدي يوسف..." class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none text-sm transition">
-                        </div>
-                    </div>
-
-                    <!-- Live Order Summary -->
-                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-600">
-                            <span>سعر المنتج (<span id="summaryQtyText">1 علبة × 9 درهم</span>):</span>
-                            <span id="subtotalPrice" class="font-bold text-slate-800">9 درهم</span>
-                        </div>
-                        <div class="flex justify-between text-slate-600">
-                            <span>التوصيل داخل مراكش:</span>
-                            <span class="font-bold text-slate-800">10 درهم</span>
-                        </div>
-                        <div class="border-t border-slate-200 pt-2 flex justify-between items-center">
-                            <span class="font-extrabold text-slate-900 text-base">المجموع الكلي عند الاستلام:</span>
-                            <span id="totalPrice" class="font-black text-xl text-teal-600">19 درهم</span>
-                        </div>
-                    </div>
-
-                    <!-- Error Message Box (No alert()) -->
-                    <div id="formError" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold p-3 rounded-xl flex items-center gap-2">
-                        <i class="fa-solid fa-circle-exclamation"></i>
-                        <span id="formErrorText">المرجو ملء جميع الخانات المطلوبة.</span>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="w-full bg-gradient-to-l from-green-600 to-emerald-500 hover:from-green-700 hover:to-emerald-600 text-white font-black text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 transition transform active:scale-98">
-                        <i class="fa-brands fa-whatsapp text-2xl"></i>
-                        <span>تأكيد الطلب عبر الواتساب الآن</span>
-                    </button>
-
-                    <p class="text-center text-[11px] text-slate-400">
-                        بضغطك على الزر غادي تحول مباشرة للواتساب ديالنا <span dir="ltr" class="font-bold text-slate-600">0664280883</span> لتأكيد التوصيل.
-                    </p>
-                </form>
-
-                <!-- Confirmation Box (Shown after submission) -->
-                <div id="orderConfirmation" class="hidden p-6 sm:p-8 text-center space-y-4 bg-emerald-50/50">
-                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-sm">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
-                    <h3 class="text-xl font-black text-slate-900">تم تجهيز الطلبية ديالك بنجاح! 🎉</h3>
-                    <p class="text-sm text-slate-600 font-tajawal">إلى ما تفتحش ليك الواتساب أوتوماتيكياً، ضغط على الزر لتحت باش تصيفط لينا الطلبية دابا:</p>
-                    
-                    <div id="orderSummaryPreview" class="bg-white border border-slate-200 rounded-2xl p-4 text-right text-xs sm:text-sm text-slate-700 font-tajawal whitespace-pre-line"></div>
-
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <a id="directWaLink" href="#" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>إرسال عبر واتساب</span>
-                        </a>
-                        <button type="button" onclick="copyOrderText()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2">
-                            <i class="fa-regular fa-copy"></i>
-                            <span id="copyBtnText">نسخ الطلب</span>
-                        </button>
-                    </div>
-                    <button type="button" onclick="resetForm()" class="text-xs text-teal-700 underline font-bold pt-2">تعديل المعلومات أو طلب كمية أخرى</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. FAQ Section -->
-    <section class="py-10 px-4 max-w-3xl mx-auto">
-        <h2 class="text-xl sm:text-2xl font-black text-center text-slate-900 mb-6">أسئلة متكررة ❓</h2>
-        <div class="space-y-3">
-            <details class="bg-white border border-slate-200 rounded-2xl p-4 group" open>
-                <summary class="font-bold text-slate-800 text-sm sm:text-base cursor-pointer flex items-center justify-between list-none">
-                    <span>شحال من حبة كاينة فالعلبة؟</span>
-                    <i class="fa-solid fa-chevron-down text-teal-600 text-xs transition group-open:rotate-180"></i>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 font-tajawal mt-2 leading-relaxed">
-                    كل كيس محكم الإغلاق كيحـتوي على <strong>100 ورقة صابون</strong> ملونة على شكل زهور (وردي، أزرق، وأخضر)، وكل ورقة كافية لغسل اليدين بالكامل.
-                </p>
-            </details>
-
-            <details class="bg-white border border-slate-200 rounded-2xl p-4 group">
-                <summary class="font-bold text-slate-800 text-sm sm:text-base cursor-pointer flex items-center justify-between list-none">
-                    <span>كيفاش كيتوصّل المنتج وشحال كياخد الوقت؟</span>
-                    <i class="fa-solid fa-chevron-down text-teal-600 text-xs transition group-open:rotate-180"></i>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 font-tajawal mt-2 leading-relaxed">
-                    التوصيل متوفر لجميع أحياء مدينة مراكش بـ <strong>10 دراهم فقط</strong>، وكتوصل بالطلبية ديالك حتى لباب الدار فنفس اليوم أو خلال 24 ساعة كحد أقصى، والدفع كيكون عند الاستلام.
-                </p>
-            </details>
-
-            <details class="bg-white border border-slate-200 rounded-2xl p-4 group">
-                <summary class="font-bold text-slate-800 text-sm sm:text-base cursor-pointer flex items-center justify-between list-none">
-                    <span>واش كيخلي شي بقايا فاليدين؟</span>
-                    <i class="fa-solid fa-chevron-down text-teal-600 text-xs transition group-open:rotate-180"></i>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 font-tajawal mt-2 leading-relaxed">
-                    لا نهائياً! الورقة مصنوعة من تركيبة صابونية سريعة الذوبان، غير كتوصلها قطرات الماء كتذوب 100% وكتحول لرغوة صابون عادية وناعمة على البشرة.
-                </p>
-            </details>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-8 px-4 text-center text-xs sm:text-sm">
-        <div class="max-w-4xl mx-auto space-y-3">
-            <div class="flex items-center justify-center gap-2 text-white font-bold text-base">
-                <i class="fa-solid fa-spa text-teal-400"></i>
-                <span>فريش بيتالز مراكش</span>
-            </div>
-            <p class="font-tajawal">للطلب أو الاستفسار المباشر عبر الهاتف أو الواتساب:</p>
-            <div>
-                <a href="https://wa.me/212664280883" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold px-5 py-2.5 rounded-full transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span dir="ltr">0664280883</span>
-                </a>
-            </div>
-            <p class="text-[11px] text-slate-500 pt-3 border-t border-slate-800">جميع الحقوق محفوظة © 2026 - التوصيل متوفر في مراكش والدفع عند الاستلام</p>
-        </div>
-    </footer>
-
-    <!-- Sticky Mobile Bottom Bar -->
-    <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 z-40 md:hidden shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
-        <div class="flex items-center gap-2">
-            <a href="#order-form" class="flex-1 bg-teal-600 active:bg-teal-700 text-white font-black text-sm py-3 px-4 rounded-xl text-center shadow flex items-center justify-center gap-2">
-                <span>اطلب الآن (9 درهم)</span>
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-            <a href="https://wa.me/212664280883?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84" target="_blank" class="w-12 h-11 bg-green-500 active:bg-green-600 text-white rounded-xl flex items-center justify-center text-xl shadow" aria-label="تواصل عبر واتساب">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-        </div>
-    </div>
-
-    <!-- Floating WhatsApp Button (Desktop) -->
-    <a href="https://wa.me/212664280883?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84" target="_blank" class="hidden md:flex fixed bottom-6 left-6 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-xl items-center justify-center text-3xl transition transform hover:scale-110" title="تواصل معنا عبر واتساب">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <script>
-        // Constants
-        const UNIT_PRICE = 9;
-        const DELIVERY_FEE = 10;
-        const WHATSAPP_NUMBER = "212664280883";
-        let currentQty = 1;
-        let lastGeneratedOrderText = "";
-
-        // Gallery Slide Switcher
-        function switchSlide(slideNumber) {
-            document.querySelectorAll('.visual-slide').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`slide-${slideNumber}`).classList.remove('hidden');
-
-            document.querySelectorAll('.slide-tab').forEach(tab => {
-                tab.classList.remove('border-2', 'border-teal-600', 'bg-teal-50');
-                tab.classList.add('border', 'border-slate-200', 'bg-slate-50');
-            });
-            const activeTab = document.getElementById(`tab-${slideNumber}`);
-            activeTab.classList.remove('border', 'border-slate-200', 'bg-slate-50');
-            activeTab.classList.add('border-2', 'border-teal-600', 'bg-teal-50');
+      const images = [
+        {
+          src: "c22baa7545c74eb09b7202763fbcbd36-goods.avif",
+          caption: "رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور."
+        },
+        {
+          src: "ab9e5c0124b244648eba203c3baa1ac4-goods.avif",
+          caption: "قطعة صابون ورقية واحدة تكفي لغسل اليدين تحت الماء الجاري بسهولة."
+        },
+        {
+          src: "7505da7e036540a5969d7430d0ba632b-goods.avif",
+          caption: "حجم خفيف وعملي يرافقك في حقيبة اليد أو الجيب أو أثناء السفر."
         }
+      ];
 
-        // Interactive Wash Simulator
-        let simStep = 0;
-        function simulateWash() {
-            const icon = document.getElementById('simIcon');
-            const title = document.getElementById('simTitle');
-            const desc = document.getElementById('simDesc');
-            const btn = document.getElementById('simBtn');
+      let currentIdx = 0;
+      const mainImg = document.getElementById("mainProductImg");
+      const imgCaption = document.getElementById("imgCaption");
+      const thumbBtns = Array.from(document.querySelectorAll(".thumb-btn"));
+      const swipeBox = document.getElementById("swipeBox");
 
-            simStep = (simStep + 1) % 3;
-            if (simStep === 1) {
-                icon.textContent = "💧";
-                icon.className = "w-12 h-12 rounded-2xl bg-sky-100 text-2xl flex items-center justify-center transition-all duration-500 scale-110";
-                title.textContent = "كتذوب الورقة فالبلاصة مع الماء...";
-                desc.textContent = "تحولات لصابون سائل ناعم بدون أي بقايا!";
-                btn.textContent = "🫧 فرك اليدين دابا";
-            } else if (simStep === 2) {
-                icon.textContent = "🫧";
-                icon.className = "w-12 h-12 rounded-2xl bg-emerald-100 text-2xl flex items-center justify-center transition-all duration-500 scale-110";
-                title.textContent = "رغوة كثيفة وريحة منعشة! ✨";
-                desc.textContent = "يديك نقيين ومعقمين فـ 3 ثواني فقط.";
-                btn.textContent = "🔄 عاود التجربة";
-            } else {
-                icon.textContent = "🌸";
-                icon.className = "w-12 h-12 rounded-2xl bg-pink-100 text-2xl flex items-center justify-center transition-all duration-500";
-                title.textContent = "محاكاة تفاعلية: جرب كيف كتذوب الورقة!";
-                desc.textContent = "اضغط على الزر باش تشوف النتيجة";
-                btn.textContent = "💧 زيد الماء وشوف الرغوة";
-            }
-        }
-
-        // Quantity & Price Calculator
-        function updatePricing() {
-            const subtotal = currentQty * UNIT_PRICE;
-            const total = subtotal + DELIVERY_FEE;
-            const totalSheets = currentQty * 100;
-
-            document.getElementById('qtyDisplay').textContent = currentQty;
-            const labelText = currentQty === 1 ? "1 علبة" : `${currentQty} علب`;
-            document.getElementById('summaryQtyText').textContent = `${labelText} (${totalSheets} حبة) × ${UNIT_PRICE} درهم`;
-            document.getElementById('subtotalPrice').textContent = `${subtotal} درهم`;
-            document.getElementById('totalPrice').textContent = `${total} درهم`;
-
-            // Highlight matching preset button
-            document.querySelectorAll('.qty-btn').forEach(btn => {
-                const btnQty = parseInt(btn.getAttribute('data-qty'), 10);
-                if (btnQty === currentQty) {
-                    btn.classList.remove('border', 'border-slate-200', 'bg-white');
-                    btn.classList.add('border-2', 'border-teal-600', 'bg-teal-50');
-                } else {
-                    btn.classList.remove('border-2', 'border-teal-600', 'bg-teal-50');
-                    btn.classList.add('border', 'border-slate-200', 'bg-white');
-                }
-            });
-        }
-
-        function selectQty(qty) {
-            currentQty = qty;
-            updatePricing();
-        }
-
-        function changeQty(delta) {
-            const nextQty = currentQty + delta;
-            if (nextQty >= 1 && nextQty <= 50) {
-                currentQty = nextQty;
-                updatePricing();
-            }
-        }
-
-        // Form Submission & WhatsApp Redirect
-        document.getElementById('codForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const name = document.getElementById('customerName').value.trim();
-            const phone = document.getElementById('customerPhone').value.trim();
-            const address = document.getElementById('customerAddress').value.trim();
-            const errorBox = document.getElementById('formError');
-
-            if (!name || !phone || !address) {
-                errorBox.classList.remove('hidden');
-                return;
-            }
-            errorBox.classList.add('hidden');
-
-            const subtotal = currentQty * UNIT_PRICE;
-            const total = subtotal + DELIVERY_FEE;
-            const qtyLabel = currentQty === 1 ? "1 علبة (100 حبة)" : `${currentQty} علب (${currentQty * 100} حبة)`;
-
-            lastGeneratedOrderText = 
-`السلام عليكم، بغيت نطلب عرض صابون الورق المحمول 🌸:
---------------------------
-👤 الاسم: ${name}
-📱 الهاتف: ${phone}
-📍 العنوان (مراكش): ${address}
-📦 الكمية: ${qtyLabel}
-💰 ثمن المنتج: ${subtotal} درهم
-🚚 التوصيل داخل مراكش: ${DELIVERY_FEE} درهم
-✅ المجموع عند الاستلام: ${total} درهم`;
-
-            const encodedMsg = encodeURIComponent(lastGeneratedOrderText);
-            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
-
-            // Show confirmation screen
-            document.getElementById('codForm').classList.add('hidden');
-            document.getElementById('orderConfirmation').classList.remove('hidden');
-            document.getElementById('orderSummaryPreview').textContent = lastGeneratedOrderText;
-            document.getElementById('directWaLink').href = waUrl;
-
-            // Open WhatsApp automatically
-            window.open(waUrl, '_blank');
+      function setSlide(index) {
+        currentIdx = (index + images.length) % images.length;
+        mainImg.src = images[currentIdx].src;
+        imgCaption.textContent = images[currentIdx].caption;
+        thumbBtns.forEach((btn, i) => {
+          btn.classList.toggle("active", i === currentIdx);
         });
+      }
 
-        function copyOrderText() {
-            if (!lastGeneratedOrderText) return;
-            const tempInput = document.createElement('textarea');
-            tempInput.value = lastGeneratedOrderText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+      thumbBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => setSlide(idx));
+      });
 
-            const copyBtnText = document.getElementById('copyBtnText');
-            copyBtnText.textContent = "تم النسخ! ✓";
-            setTimeout(() => {
-                copyBtnText.textContent = "نسخ الطلب";
-            }, 2500);
+      let touchStartX = 0;
+      swipeBox.addEventListener("touchstart", (e) => {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+
+      swipeBox.addEventListener("touchend", (e) => {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          const touchEndX = e.changedTouches[0].clientX;
+          const diff = touchEndX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            if (diff < 0) {
+              setSlide(currentIdx + 1);
+            } else {
+              setSlide(currentIdx - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      const quantitySelect = document.getElementById("quantity");
+      const itemsTotalText = document.getElementById("itemsTotalText");
+      const grandTotalText = document.getElementById("grandTotalText");
+
+      function updateSummary() {
+        const qty = parseInt(quantitySelect.value, 10) || 1;
+        const itemsTotal = qty * UNIT_PRICE;
+        const grandTotal = itemsTotal + DELIVERY_FEE;
+        itemsTotalText.textContent = itemsTotal + " درهم";
+        grandTotalText.textContent = grandTotal + " درهم";
+        return { qty, itemsTotal, grandTotal };
+      }
+
+      quantitySelect.addEventListener("change", updateSummary);
+      updateSummary();
+
+      const form = document.getElementById("whatsappOrderForm");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+        const neighborhood = document.getElementById("neighborhood").value.trim();
+        const { qty, itemsTotal, grandTotal } = updateSummary();
+
+        if (!name || !phone || !neighborhood) {
+          alert("المرجو تعبئة الاسم الكامل، رقم الهاتف، والحي في مراكش.");
+          return;
         }
 
-        function resetForm() {
-            document.getElementById('orderConfirmation').classList.add('hidden');
-            document.getElementById('codForm').classList.remove('hidden');
-        }
+        const message =
+          "طلب جديد - صابون الورق المحمول (100 حبة)\n" +
+          "------------------------\n" +
+          "الاسم: " + name + "\n" +
+          "الهاتف: " + phone + "\n" +
+          "المدينة / الحي: مراكش - " + neighborhood + "\n" +
+          "الكمية: " + qty + " علبة (" + (qty * 100) + " حبة)\n" +
+          "ثمن العلب (9 د/علبة): " + itemsTotal + " درهم\n" +
+          "التوصيل داخل مراكش: " + DELIVERY_FEE + " درهم\n" +
+          "المجموع الكلي: " + grandTotal + " درهم\n" +
+          "الدفع: عند الاستلام";
 
-        // Countdown Timer (2 hours 45 mins)
-        let remainingSeconds = (2 * 3600) + (45 * 60) + 19;
-        setInterval(() => {
-            if (remainingSeconds <= 0) remainingSeconds = 3600;
-            remainingSeconds--;
-            const hrs = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
-            const mins = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
-            const secs = String(remainingSeconds % 60).padStart(2, '0');
-            const el = document.getElementById('countdown');
-            if (el) el.textContent = `${hrs}:${mins}:${secs}`;
-        }, 1000);
-    </script>
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
 </body>
 </html>
-```
