@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صابون الورق المحمول على شكل زهور - 100 حبة | عرض خاص</title>
+  <title>صابون الورق المحمول على شكل زهور (100 حبة) | عرض خاص في مراكش</title>
+  <meta
+    name="description"
+    content="علبة صابون ورقي محمول على شكل زهور (100 حبة) بـ 9 دراهم فقط عوض 17 درهم. عملي للجيب والصاك والسفر، توصيل داخل مراكش بـ 10 دراهم والدفع عند الاستلام."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -11,6 +15,7 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
       --accent: #e11d48;
       --accent-soft: #fff1f2;
       --bg: #f8fafc;
@@ -20,7 +25,8 @@
       --border: #e2e8f0;
       --whatsapp: #16a34a;
       --whatsapp-dark: #15803d;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     * {
@@ -38,7 +44,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .topbar {
@@ -46,12 +52,13 @@
       color: #ffffff;
       text-align: center;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
+      letter-spacing: 0.1px;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 20px 16px;
     }
@@ -62,16 +69,16 @@
       gap: 24px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .product-hero {
-        grid-template-columns: 1.05fr 1fr;
-        padding: 28px;
-        gap: 32px;
+        grid-template-columns: 1.06fr 1fr;
+        padding: 30px;
+        gap: 34px;
       }
     }
 
@@ -83,7 +90,7 @@
 
     .main-img-wrap {
       position: relative;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       background: #f1f5f9;
       border: 1px solid var(--border);
@@ -96,7 +103,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
     }
 
     .badge-discount {
@@ -106,10 +112,59 @@
       background: var(--accent);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 5px 12px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+      z-index: 2;
+    }
+
+    .slide-counter {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-arrow:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .nav-arrow.prev {
+      right: 10px;
+    }
+
+    .nav-arrow.next {
+      left: 10px;
     }
 
     .img-caption {
@@ -151,14 +206,28 @@
       display: block;
     }
 
+    .trust-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
     .product-info h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 10px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .product-info h1 {
         font-size: 1.85rem;
       }
@@ -166,8 +235,26 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 18px;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .highlights-list li {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
     }
 
     .price-box {
@@ -175,7 +262,7 @@
       border: 1px solid #fecdd3;
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -195,6 +282,15 @@
       font-weight: 700;
     }
 
+    .saving-tag {
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
     .pack-note {
       width: 100%;
       font-size: 0.9rem;
@@ -206,7 +302,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .delivery-pill {
@@ -216,6 +312,13 @@
       padding: 10px 12px;
       font-size: 0.88rem;
       font-weight: 700;
+      text-align: center;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .cta-btn {
@@ -228,7 +331,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       padding: 14px 20px;
       border-radius: 14px;
       border: none;
@@ -244,13 +347,39 @@
       transform: scale(0.99);
     }
 
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1.5px solid #99f6e4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+
+    .secondary-link-btn:hover {
+      background: var(--primary-soft);
+    }
+
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      margin-top: 24px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 22px;
       box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .section-card {
+        padding: 28px;
+      }
     }
 
     .section-title {
@@ -275,14 +404,14 @@
     .feature-item {
       border: 1px solid var(--border);
       background: #f8fafc;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .feature-item h3 {
       font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: var(--text);
     }
 
@@ -304,10 +433,10 @@
     }
 
     .step-box {
-      background: #f0fdfa;
+      background: var(--primary-soft);
       border: 1px solid #99f6e4;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .step-num {
@@ -315,16 +444,64 @@
       background: var(--primary);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 2px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .step-box p {
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 16px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     .form-grid {
@@ -362,7 +539,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       background: #ffffff;
       color: var(--text);
     }
@@ -374,11 +551,37 @@
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
+    .quick-qty-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .qty-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .qty-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
     .summary-box {
-      margin-top: 16px;
+      margin-top: 18px;
       background: #f8fafc;
       border: 1.5px dashed #94a3b8;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
     }
 
@@ -410,7 +613,7 @@
       border-radius: 14px;
       padding: 15px 20px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
@@ -421,12 +624,25 @@
       background: var(--whatsapp-dark);
     }
 
+    .direct-wa-box {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .direct-wa-box a {
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
     .sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
@@ -435,17 +651,25 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 50;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
     }
 
     .sticky-price {
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--text);
     }
 
     .sticky-price span {
       color: var(--accent);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
+    }
+
+    .sticky-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .sticky-btn {
@@ -453,7 +677,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       padding: 10px 18px;
       border-radius: 12px;
       white-space: nowrap;
@@ -462,14 +686,14 @@
     .footer-note {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       margin-top: 24px;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    عرض لفترة محدودة: علبة 100 حبة بـ 9 دراهم فقط عوض 17 درهم • التوصيل داخل مراكش بـ 10 دراهم
+    عرض خاص في مراكش: علبة 100 حبة بـ 9 دراهم فقط عوض 17 درهم • التوصيل داخل مراكش بـ 10 دراهم والدفع عند الاستلام
   </div>
 
   <main class="container">
@@ -477,6 +701,9 @@
       <div class="gallery-box">
         <div class="main-img-wrap" id="swipeBox">
           <span class="badge-discount">خصم 47%</span>
+          <span class="slide-counter" id="slideCounter">1 / 3</span>
+          <button type="button" class="nav-arrow prev" id="prevSlideBtn" aria-label="الصورة السابقة">›</button>
+          <button type="button" class="nav-arrow next" id="nextSlideBtn" aria-label="الصورة التالية">‹</button>
           <img
             id="mainProductImg"
             src="pic1jpg.jpeg"
@@ -518,14 +745,22 @@
       </div>
 
       <div class="product-info">
+        <div class="trust-kicker">✓ متوفر للطلب الفوري في مراكش</div>
         <h1>صابون الورق المحمول على شكل زهور (100 حبة)</h1>
         <p class="subtitle">
-          شرائح صابون رقيقة وخفيفة على شكل وردات بألوان مبهجة، مصممة لتكون معك أينما ذهبت: في العمل، المدرسة، السفر، أو الرحلات اليومية، تذوب فوراً بالماء وتعطي رغوة ناعمة ونظافة سريعة.
+          شرائح صابون رقيقة وخفيفة على شكل زهور بألوان مبهجة، تذوب بسرعة مع الماء وتعطي رغوة ناعمة للنظافة السريعة في العمل، المدرسة، السفر، أو الجيب اليومي.
         </p>
+
+        <ul class="highlights-list">
+          <li>100 حبة في العلبة الواحدة بـ 9 دراهم فقط (توفير 8 دراهم عن السعر السابق 17 درهم)</li>
+          <li>حجم خفيف جداً يدخل بسهولة في الجيب أو صاك اليد أو حقيبة السفر</li>
+          <li>توصيل داخل مدينة مراكش بـ 10 دراهم مع الدفع عند الاستلام</li>
+        </ul>
 
         <div class="price-box">
           <span class="new-price">9 دراهم</span>
           <span class="old-price">17 درهم</span>
+          <span class="saving-tag">وفّر 8 دراهم</span>
           <div class="pack-note">الثمن خاص بعلبة واحدة تحتوي على 100 حبة صابون</div>
         </div>
 
@@ -534,7 +769,10 @@
           <div class="delivery-pill">💵 الدفع عند الاستلام</div>
         </div>
 
-        <a href="#order-form" class="cta-btn">اطلب الآن عبر الواتساب</a>
+        <div class="cta-group">
+          <a href="#order-form" class="cta-btn">اطلب الآن عبر الواتساب</a>
+          <a href="#faq" class="secondary-link-btn">الأسئلة الشائعة وطريقة الطلب</a>
+        </div>
       </div>
     </section>
 
@@ -606,10 +844,20 @@
               <option value="4">4 علب (400 حبة) - 36 درهم</option>
               <option value="5">5 علب (500 حبة) - 45 درهم</option>
             </select>
+            <div class="quick-qty-row" role="group" aria-label="اختيار سريع للكمية">
+              <button type="button" class="qty-chip active" data-qty="1">1 علبة</button>
+              <button type="button" class="qty-chip" data-qty="2">2 علب</button>
+              <button type="button" class="qty-chip" data-qty="3">3 علب</button>
+              <button type="button" class="qty-chip" data-qty="5">5 علب</button>
+            </div>
           </div>
         </div>
 
         <div class="summary-box">
+          <div class="summary-row">
+            <span>الكمية المختارة:</span>
+            <span id="qtySummaryText">1 علبة (100 حبة)</span>
+          </div>
           <div class="summary-row">
             <span>ثمن العلب:</span>
             <span id="itemsTotalText">9 دراهم</span>
@@ -627,16 +875,54 @@
         <button type="submit" class="whatsapp-btn">
           تأكيد الطلب عبر الواتساب (0664280883)
         </button>
+
+        <div class="direct-wa-box">
+          تحتاج مساعدة سريعة؟
+          <a
+            href="https://wa.me/212664280883?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%AD%D9%88%D9%84%20%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%20(100%20%D8%AD%D8%A8%D8%A9)."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            راسلنا مباشرة على واتساب: 0664280883
+          </a>
+        </div>
       </form>
     </section>
 
+    <section class="section-card" id="faq">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>شحال كاين من حبة في العلبة وبشحال الثمن؟</summary>
+          <p class="faq-answer">
+            العلبة فيها 100 حبة صابون على شكل زهور، والثمن ديالها 9 دراهم فقط بعد الخصم عوض 17 درهم.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>شحال ثمن التوصيل وكيفاش كنخلص؟</summary>
+          <p class="faq-answer">
+            التوصيل داخل مدينة مراكش بـ 10 دراهم، والدفع كيكون عند الاستلام ملي كتوصل الطلبية لعندك.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>كيفاش كتوصل الطلبية من بعد ما نعمر الفورم؟</summary>
+          <p class="faq-answer">
+            غير كتضغط على "تأكيد الطلب عبر الواتساب"، كيتفتح الواتساب وفيه رسالة جاهزة فيها الاسم، الهاتف، الحي، الكمية، والمجموع الإجمالي باش ترسلها مباشرة على الرقم 0664280883.
+          </p>
+        </details>
+      </div>
+    </section>
+
     <p class="footer-note">
-      للتواصل المباشر والاستفسار: 0664280883 • التوصيل داخل مراكش بـ 10 دراهم
+      للتواصل المباشر والاستفسار: 0664280883 • التوصيل داخل مراكش بـ 10 دراهم • الدفع عند الاستلام
     </p>
   </main>
 
   <div class="sticky-bar">
-    <div class="sticky-price">100 حبة بـ <span>9 دراهم</span></div>
+    <div class="sticky-price">
+      100 حبة بـ <span>9 دراهم</span>
+      <span class="sticky-sub">توصيل مراكش: 10 دراهم</span>
+    </div>
     <a href="#order-form" class="sticky-btn">اطلب الآن</a>
   </div>
 
@@ -664,13 +950,17 @@
       let currentIdx = 0;
       const mainImg = document.getElementById("mainProductImg");
       const imgCaption = document.getElementById("imgCaption");
+      const slideCounter = document.getElementById("slideCounter");
       const thumbBtns = Array.from(document.querySelectorAll(".thumb-btn"));
       const swipeBox = document.getElementById("swipeBox");
+      const prevBtn = document.getElementById("prevSlideBtn");
+      const nextBtn = document.getElementById("nextSlideBtn");
 
       function setSlide(index) {
         currentIdx = (index + images.length) % images.length;
         mainImg.src = images[currentIdx].src;
         imgCaption.textContent = images[currentIdx].caption;
+        slideCounter.textContent = (currentIdx + 1) + " / " + images.length;
         thumbBtns.forEach((btn, i) => {
           btn.classList.toggle("active", i === currentIdx);
         });
@@ -678,6 +968,16 @@
 
       thumbBtns.forEach((btn, idx) => {
         btn.addEventListener("click", () => setSlide(idx));
+      });
+
+      prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSlide(currentIdx - 1);
+      });
+
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSlide(currentIdx + 1);
       });
 
       let touchStartX = 0;
@@ -702,17 +1002,35 @@
       }, { passive: true });
 
       const quantitySelect = document.getElementById("quantity");
+      const qtyChips = Array.from(document.querySelectorAll(".qty-chip"));
+      const qtySummaryText = document.getElementById("qtySummaryText");
       const itemsTotalText = document.getElementById("itemsTotalText");
       const grandTotalText = document.getElementById("grandTotalText");
+
+      function syncChips(qty) {
+        qtyChips.forEach((chip) => {
+          chip.classList.toggle("active", parseInt(chip.dataset.qty, 10) === qty);
+        });
+      }
 
       function updateSummary() {
         const qty = parseInt(quantitySelect.value, 10) || 1;
         const itemsTotal = qty * UNIT_PRICE;
         const grandTotal = itemsTotal + DELIVERY_FEE;
+        const boxLabel = qty === 1 ? "1 علبة" : qty + " علب";
+        qtySummaryText.textContent = boxLabel + " (" + (qty * 100) + " حبة)";
         itemsTotalText.textContent = itemsTotal + " درهم";
         grandTotalText.textContent = grandTotal + " درهم";
+        syncChips(qty);
         return { qty, itemsTotal, grandTotal };
       }
+
+      qtyChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          quantitySelect.value = chip.dataset.qty;
+          updateSummary();
+        });
+      });
 
       quantitySelect.addEventListener("change", updateSummary);
       updateSummary();
