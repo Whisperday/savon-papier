@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صابون الورق المحمول على شكل زهور (100 حبة) | عرض خاص في مراكش</title>
+  <title>صابون ورقي متنقل (100 شريحة) | نظافة وانتعاش في كل مكان</title>
   <meta
     name="description"
-    content="علبة صابون ورقي محمول على شكل زهور (100 حبة) بـ 9 دراهم فقط عوض 17 درهم. عملي للجيب والصاك والسفر، توصيل داخل مراكش بـ 10 دراهم والدفع عند الاستلام."
+    content="صابون ورقي متنقل عملي بحجم الجيب (100 شريحة) يذوب بسرعة مع الماء ليمنحك رغوة ناعمة ونظافة فورية. توصيل داخل مراكش والدفع عند الاستلام."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,16 +16,16 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-soft: #f0fdfa;
-      --accent: #e11d48;
-      --accent-soft: #fff1f2;
+      --accent: #0d9488;
+      --accent-soft: #ecfdf5;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --whatsapp: #16a34a;
-      --whatsapp-dark: #15803d;
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --whatsapp: #15803d;
+      --whatsapp-hover: #166534;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
@@ -43,42 +43,41 @@
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding-bottom: 88px;
+      line-height: 1.75;
+      padding-bottom: 90px;
     }
 
     .topbar {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary));
       color: #ffffff;
       text-align: center;
-      padding: 10px 14px;
+      padding: 10px 16px;
       font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.1px;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 22px 16px;
     }
 
     .product-hero {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 26px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 20px;
       box-shadow: var(--shadow);
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 840px) {
       .product-hero {
-        grid-template-columns: 1.06fr 1fr;
-        padding: 30px;
-        gap: 34px;
+        grid-template-columns: 1.05fr 1fr;
+        padding: 32px;
+        gap: 36px;
       }
     }
 
@@ -105,17 +104,17 @@
       display: block;
     }
 
-    .badge-discount {
+    .badge-top {
       position: absolute;
       top: 12px;
       right: 12px;
       background: var(--accent);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       padding: 5px 12px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
       z-index: 2;
     }
 
@@ -123,7 +122,7 @@
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       color: #ffffff;
       font-weight: 700;
       font-size: 0.78rem;
@@ -140,10 +139,10 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid rgba(15, 23, 42, 0.12);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -151,12 +150,6 @@
       justify-content: center;
       box-shadow: var(--shadow-sm);
       z-index: 2;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-arrow:hover {
-      background: #ffffff;
-      transform: translateY(-50%) scale(1.05);
     }
 
     .nav-arrow.prev {
@@ -172,7 +165,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -196,7 +189,7 @@
 
     .thumb-btn.active {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
     }
 
     .thumb-btn img {
@@ -206,14 +199,12 @@
       display: block;
     }
 
-    .trust-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .kicker {
+      display: inline-block;
       background: var(--primary-soft);
       color: var(--primary-dark);
       border: 1px solid #99f6e4;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
@@ -227,16 +218,16 @@
       margin-bottom: 10px;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 840px) {
       .product-info h1 {
-        font-size: 1.85rem;
+        font-size: 1.82rem;
       }
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 0.96rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .highlights-list {
@@ -248,54 +239,34 @@
     }
 
     .highlights-list li {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 9px 13px;
     }
 
-    .price-box {
+    .offer-box {
       background: var(--accent-soft);
-      border: 1px solid #fecdd3;
+      border: 1px solid #a7f3d0;
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 12px;
     }
 
-    .new-price {
-      font-size: 2rem;
+    .offer-title {
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--accent);
-    }
-
-    .old-price {
-      font-size: 1.15rem;
-      color: #64748b;
-      text-decoration: line-through;
-      font-weight: 700;
-    }
-
-    .saving-tag {
-      background: #ffe4e6;
-      color: #be123c;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .pack-note {
-      width: 100%;
-      font-size: 0.9rem;
-      font-weight: 700;
       color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .offer-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .delivery-strip {
@@ -325,26 +296,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
       background: var(--primary);
       color: #ffffff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       padding: 14px 20px;
       border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease;
     }
 
     .cta-btn:hover {
       background: var(--primary-dark);
-    }
-
-    .cta-btn:active {
-      transform: scale(0.99);
     }
 
     .secondary-link-btn {
@@ -360,7 +324,6 @@
       font-size: 0.92rem;
       padding: 10px 16px;
       border-radius: 12px;
-      transition: background 0.15s ease;
     }
 
     .secondary-link-btn:hover {
@@ -383,10 +346,33 @@
     }
 
     .section-title {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       color: var(--primary-dark);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .video-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .video-frame video {
+      width: 100%;
+      max-height: 480px;
+      display: block;
+      object-fit: contain;
+      background: #0f172a;
     }
 
     .features-grid {
@@ -444,7 +430,7 @@
       background: var(--primary);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -474,7 +460,7 @@
       cursor: pointer;
       padding: 14px 16px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -522,12 +508,8 @@
       gap: 6px;
     }
 
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
     .field label {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -548,7 +530,7 @@
     .field select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
     }
 
     .quick-qty-row {
@@ -568,7 +550,6 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .qty-chip.active {
@@ -589,19 +570,8 @@
       display: flex;
       justify-content: space-between;
       margin-bottom: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 8px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary-dark);
     }
 
     .whatsapp-btn {
@@ -613,15 +583,14 @@
       border-radius: 14px;
       padding: 15px 20px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
-      transition: background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24);
     }
 
     .whatsapp-btn:hover {
-      background: var(--whatsapp-dark);
+      background: var(--whatsapp-hover);
     }
 
     .direct-wa-box {
@@ -660,11 +629,6 @@
       color: var(--text);
     }
 
-    .sticky-price span {
-      color: var(--accent);
-      font-size: 1.12rem;
-    }
-
     .sticky-sub {
       display: block;
       font-size: 0.76rem;
@@ -686,143 +650,154 @@
     .footer-note {
       text-align: center;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-top: 24px;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    عرض خاص في مراكش: علبة 100 حبة بـ 9 دراهم فقط عوض 17 درهم • التوصيل داخل مراكش بـ 10 دراهم والدفع عند الاستلام
+    صابون ورقي متنقل (100 شريحة) • نظافة سهلة في أي مكان • توصيل داخل مراكش والدفع عند الاستلام
   </div>
 
   <main class="container">
     <section class="product-hero">
       <div class="gallery-box">
         <div class="main-img-wrap" id="swipeBox">
-          <span class="badge-discount">خصم 47%</span>
+          <span class="badge-top">100 شريحة / علبة</span>
           <span class="slide-counter" id="slideCounter">1 / 3</span>
           <button type="button" class="nav-arrow prev" id="prevSlideBtn" aria-label="الصورة السابقة">›</button>
           <button type="button" class="nav-arrow next" id="nextSlideBtn" aria-label="الصورة التالية">‹</button>
           <img
             id="mainProductImg"
             src="pic1jpg.jpeg"
-            alt="صابون الورق المحمول على شكل زهور - 100 حبة"
+            alt="صابون ورقي متنقل - 100 شريحة"
           />
         </div>
         <div class="img-caption" id="imgCaption">
-          رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور.
+          شرائح صابون ورقية خفيفة وسهلة الحمل في الجيب أو الحقيبة للاستخدام اليومي.
         </div>
         <div class="thumbs">
           <button
             type="button"
             class="thumb-btn active"
             data-src="pic1jpg.jpeg"
-            data-caption="رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور."
+            data-caption="شرائح صابون ورقية خفيفة وسهلة الحمل في الجيب أو الحقيبة للاستخدام اليومي."
             aria-label="صورة 1"
           >
-            <img src="pic1jpg.jpeg" alt="استعمال الصابون ورغوته" />
+            <img src="pic1jpg.jpeg" alt="صابون ورقي متنقل" />
           </button>
           <button
             type="button"
             class="thumb-btn"
             data-src="pic2jpg.jpeg"
-            data-caption="قطعة صابون ورقية واحدة تكفي لغسل اليدين تحت الماء الجاري بسهولة."
+            data-caption="تذوب بسرعة مع الماء لتمنحك رغوة لطيفة ونظافة فورية لليدين."
             aria-label="صورة 2"
           >
-            <img src="pic2jpg.jpeg" alt="شريحة صابون تحت الماء" />
+            <img src="pic2jpg.jpeg" alt="رغوة الصابون الورقي" />
           </button>
           <button
             type="button"
             class="thumb-btn"
             data-src="pic3jpg.jpeg"
-            data-caption="حجم خفيف وعملي يرافقك في حقيبة اليد أو الجيب أو أثناء السفر."
+            data-caption="مثالية للسفر، العمل، المدرسة، والرحلات اليومية دون فوضى أو تسرب."
             aria-label="صورة 3"
           >
-            <img src="pic3jpg.jpeg" alt="علبة الصابون المحمول" />
+            <img src="pic3jpg.jpeg" alt="استخدام الصابون الورقي أثناء التنقل" />
           </button>
         </div>
       </div>
 
       <div class="product-info">
-        <div class="trust-kicker">✓ متوفر للطلب الفوري في مراكش</div>
-        <h1>صابون الورق المحمول على شكل زهور (100 حبة)</h1>
+        <div class="kicker">مناسب للتنقل اليومي والسفر</div>
+        <h1>صابون ورقي متنقل (علبة 100 شريحة)</h1>
         <p class="subtitle">
-          شرائح صابون رقيقة وخفيفة على شكل زهور بألوان مبهجة، تذوب بسرعة مع الماء وتعطي رغوة ناعمة للنظافة السريعة في العمل، المدرسة، السفر، أو الجيب اليومي.
+          حل عملي وعصري للعناية بنظافة اليدين خارج المنزل؛ شرائح رقيقة وخفيفة تذوب بمجرد ملامسة الماء لتكوّن رغوة ناعمة ومنعشة أينما كنت.
         </p>
 
         <ul class="highlights-list">
-          <li>100 حبة في العلبة الواحدة بـ 9 دراهم فقط (توفير 8 دراهم عن السعر السابق 17 درهم)</li>
-          <li>حجم خفيف جداً يدخل بسهولة في الجيب أو صاك اليد أو حقيبة السفر</li>
-          <li>توصيل داخل مدينة مراكش بـ 10 دراهم مع الدفع عند الاستلام</li>
+          <li>علبة تحتوي على 100 شريحة صابون ورقية خفيفة وعملية</li>
+          <li>يذوب بسرعة مع الماء ويوفر رغوة لطيفة دون إثقال الحقيبة</li>
+          <li>توصيل داخل مدينة مراكش والدفع نقداً عند الاستلام</li>
         </ul>
 
-        <div class="price-box">
-          <span class="new-price">9 دراهم</span>
-          <span class="old-price">17 درهم</span>
-          <span class="saving-tag">وفّر 8 دراهم</span>
-          <div class="pack-note">الثمن خاص بعلبة واحدة تحتوي على 100 حبة صابون</div>
+        <div class="offer-box">
+          <div class="offer-title">اطلب الكمية المناسبة لك بتأكيد فوري عبر الواتساب</div>
+          <div class="offer-sub">متوفر للطلبات الفردية والكميات للعائلات والمناسبات داخل مراكش</div>
         </div>
 
         <div class="delivery-strip">
-          <div class="delivery-pill">🚚 توصيل مراكش: 10 دراهم</div>
-          <div class="delivery-pill">💵 الدفع عند الاستلام</div>
+          <div class="delivery-pill">توصيل داخل مراكش</div>
+          <div class="delivery-pill">الدفع عند الاستلام</div>
         </div>
 
         <div class="cta-group">
-          <a href="#order-form" class="cta-btn">اطلب الآن عبر الواتساب</a>
-          <a href="#faq" class="secondary-link-btn">الأسئلة الشائعة وطريقة الطلب</a>
+          <a href="#promo-video" class="cta-btn">شاهد فيديو المنتج</a>
+          <a href="#order-form" class="secondary-link-btn">الانتقال إلى نموذج الطلب</a>
         </div>
       </div>
     </section>
 
+    <section class="section-card" id="promo-video">
+      <h2 class="section-title">معاينة المنتج بالفيديو</h2>
+      <p class="section-desc">
+        شاهد كيف تعمل شرائح الصابون الورقي وسهولة استعمالها في مختلف الأوقات.
+      </p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="pic1jpg.jpeg">
+          <source src="promo.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو المباشر. يمكنك تحميل الفيديو من المستودع لمشاهدته.
+        </video>
+      </div>
+    </section>
+
     <section class="section-card">
-      <h2 class="section-title">علاش غادي يعجبك هاد الصابون؟</h2>
+      <h2 class="section-title">مزايا الصابون الورقي المتنقل</h2>
       <div class="features-grid">
         <div class="feature-item">
-          <h3>🎒 سهل الحمل في كل مكان</h3>
-          <p>خفيف وما كياخدش حيز؛ كيدخل بسهولة فالجيب، صاك اليد، أو حقيبة السفر بلا خوف من التسرب.</p>
+          <h3>خفيف وسهل الحمل</h3>
+          <p>حجمه الصغير ووزنه الخفيف يجعلان وضعه في الجيب، المحفظة، أو حقيبة اليد أمراً غاية في السهولة.</p>
         </div>
         <div class="feature-item">
-          <h3>🌸 شكل زهور ورغوة عملية</h3>
-          <p>100 شريحة على شكل زهور في العلبة؛ تهز حبة وحدة في يدك وتغسل بيها بلا ما تهز صابونة كاملة.</p>
+          <h3>ذوبان سريع ورغوة لطيفة</h3>
+          <p>تذوب الشريحة بسرعة مع قليل من الماء لتمنحك رغوة ناعمة تنظف اليدين وتترك إحساساً بالانتعاش.</p>
         </div>
         <div class="feature-item">
-          <h3>💧 يذوب بسرعة مع الماء</h3>
-          <p>بمجرد ملامسة الماء والشروع في فرك اليدين كيعطي رغوة كافية لتنظيف اليدين وإزالة الأوساخ.</p>
+          <h3>خالٍ من فوضى السوائل</h3>
+          <p>لا يتسرب ولا يسبب انسكاباً داخل الحقائب، مما يجعله خياراً آمناً أثناء التنقل والسفر.</p>
         </div>
         <div class="feature-item">
-          <h3>💰 اقتصادي ومناسب للجميع</h3>
-          <p>100 حبة بـ 9 دراهم فقط بعد الخصم عوض 17 درهم، مثالي للاستعمال اليومي وللأطفال والكبار.</p>
+          <h3>مثالي للاستخدام اليومي</h3>
+          <p>مناسب للخروج اليومي، العمل، الدراسة، الرحلات، والمطاعم لضمان توفر الصابون دائماً معك.</p>
         </div>
       </div>
     </section>
 
     <section class="section-card">
-      <h2 class="section-title">طريقة الاستعمال في 3 خطوات</h2>
+      <h2 class="section-title">طريقة الاستعمال في ثلاث خطوات</h2>
       <div class="steps-grid">
         <div class="step-box">
           <span class="step-num">الخطوة 1</span>
-          <p>تأكد أن يديك جافتين وخذ شريحة صابون واحدة من العلبة.</p>
+          <p>اسحب شريحة صابون واحدة بيدين جافتين وأعد إغلاق العلبة جيداً لحماية باقي الشرائح.</p>
         </div>
         <div class="step-box">
           <span class="step-num">الخطوة 2</span>
-          <p>أضف القليل من الماء وافرك يديك جيداً حتى تتكون رغوة ناعمة.</p>
+          <p>ضع الشريحة على راحة اليد وأضف القليل من الماء لفركها بلطف حتى تتكون الرغوة.</p>
         </div>
         <div class="step-box">
           <span class="step-num">الخطوة 3</span>
-          <p>اشطف يديك بالماء النظيف واستمتع بانتعاش سريع أينما كنت.</p>
+          <p>اشطف يديك جيداً بالماء النظيف واستمتع بنظافة وانتعاش فوري.</p>
         </div>
       </div>
     </section>
 
     <section class="section-card" id="order-form">
-      <h2 class="section-title">عمر معلوماتك للطلب (الدفع عند الاستلام)</h2>
+      <h2 class="section-title">نموذج الطلب (الدفع عند الاستلام)</h2>
       <form id="whatsappOrderForm">
         <div class="form-grid">
           <div class="field">
             <label for="customerName">الاسم الكامل *</label>
-            <input type="text" id="customerName" name="customerName" placeholder="مثال: ياسين العلوي" required />
+            <input type="text" id="customerName" name="customerName" placeholder="أدخل اسمك الكامل" required />
           </div>
 
           <div class="field">
@@ -831,18 +806,18 @@
           </div>
 
           <div class="field">
-            <label for="neighborhood">الحي / المنطقة في مراكش *</label>
+            <label for="neighborhood">الحي أو المنطقة في مراكش *</label>
             <input type="text" id="neighborhood" name="neighborhood" placeholder="مثال: جليز، المنارة، المسيرة..." required />
           </div>
 
           <div class="field">
-            <label for="quantity">عدد العلب (العلبة = 100 حبة)</label>
+            <label for="quantity">عدد العلب (العلبة = 100 شريحة)</label>
             <select id="quantity" name="quantity">
-              <option value="1" selected>1 علبة (100 حبة) - 9 دراهم</option>
-              <option value="2">2 علب (200 حبة) - 18 درهم</option>
-              <option value="3">3 علب (300 حبة) - 27 درهم</option>
-              <option value="4">4 علب (400 حبة) - 36 درهم</option>
-              <option value="5">5 علب (500 حبة) - 45 درهم</option>
+              <option value="1" selected>1 علبة (100 شريحة)</option>
+              <option value="2">2 علب (200 شريحة)</option>
+              <option value="3">3 علب (300 شريحة)</option>
+              <option value="5">5 علب (500 شريحة)</option>
+              <option value="10">10 علب (1000 شريحة)</option>
             </select>
             <div class="quick-qty-row" role="group" aria-label="اختيار سريع للكمية">
               <button type="button" class="qty-chip active" data-qty="1">1 علبة</button>
@@ -856,34 +831,30 @@
         <div class="summary-box">
           <div class="summary-row">
             <span>الكمية المختارة:</span>
-            <span id="qtySummaryText">1 علبة (100 حبة)</span>
+            <span id="qtySummaryText">1 علبة (100 شريحة)</span>
           </div>
           <div class="summary-row">
-            <span>ثمن العلب:</span>
-            <span id="itemsTotalText">9 دراهم</span>
+            <span>منطقة التوصيل:</span>
+            <span>داخل مراكش</span>
           </div>
           <div class="summary-row">
-            <span>التوصيل داخل مراكش:</span>
-            <span id="deliveryText">10 دراهم</span>
-          </div>
-          <div class="summary-total">
-            <span>المجموع الإجمالي:</span>
-            <span id="grandTotalText">19 درهم</span>
+            <span>طريقة الدفع:</span>
+            <span>عند الاستلام</span>
           </div>
         </div>
 
         <button type="submit" class="whatsapp-btn">
-          تأكيد الطلب عبر الواتساب (0664280883)
+          إرسال الطلب عبر الواتساب (0664280883)
         </button>
 
         <div class="direct-wa-box">
-          تحتاج مساعدة سريعة؟
+          للاستفسار المباشر:
           <a
-            href="https://wa.me/212664280883?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%AD%D9%88%D9%84%20%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D9%84%20(100%20%D8%AD%D8%A8%D8%A9)."
+            href="https://wa.me/212664280883?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D9%86%D9%82%D9%84%20(100%20%D8%B4%D8%B1%D9%8A%D8%AD%D8%A9)."
             target="_blank"
             rel="noopener noreferrer"
           >
-            راسلنا مباشرة على واتساب: 0664280883
+            تواصل معنا عبر الواتساب: 0664280883
           </a>
         </div>
       </form>
@@ -893,57 +864,55 @@
       <h2 class="section-title">الأسئلة الشائعة</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>شحال كاين من حبة في العلبة وبشحال الثمن؟</summary>
+          <summary>كم شريحة تحتوي عليها العلبة الواحدة؟</summary>
           <p class="faq-answer">
-            العلبة فيها 100 حبة صابون على شكل زهور، والثمن ديالها 9 دراهم فقط بعد الخصم عوض 17 درهم.
+            تحتوي كل علبة على 100 شريحة صابون ورقية خفيفة وسهلة الاستخدام أثناء التنقل.
           </p>
         </details>
         <details class="faq-item">
-          <summary>شحال ثمن التوصيل وكيفاش كنخلص؟</summary>
+          <summary>كيف يتم التوصيل والدفع داخل مراكش؟</summary>
           <p class="faq-answer">
-            التوصيل داخل مدينة مراكش بـ 10 دراهم، والدفع كيكون عند الاستلام ملي كتوصل الطلبية لعندك.
+            نوفر التوصيل داخل مدينة مراكش ويتم الدفع عند الاستلام بعد تأكيد تفاصيل الطلب عبر الواتساب.
           </p>
         </details>
         <details class="faq-item">
-          <summary>كيفاش كتوصل الطلبية من بعد ما نعمر الفورم؟</summary>
+          <summary>كيف أضمن بقاء الشرائح جافة داخل العلبة؟</summary>
           <p class="faq-answer">
-            غير كتضغط على "تأكيد الطلب عبر الواتساب"، كيتفتح الواتساب وفيه رسالة جاهزة فيها الاسم، الهاتف، الحي، الكمية، والمجموع الإجمالي باش ترسلها مباشرة على الرقم 0664280883.
+            يُفضّل أخذ الشريحة بيدين جافتين وإغلاق العلبة بإحكام بعد كل استعمال لتجنب وصول الرطوبة إلى باقي الشرائح.
           </p>
         </details>
       </div>
     </section>
 
     <p class="footer-note">
-      للتواصل المباشر والاستفسار: 0664280883 • التوصيل داخل مراكش بـ 10 دراهم • الدفع عند الاستلام
+      خدمة العملاء والطلبات: 0664280883 • التوصيل داخل مراكش • الدفع عند الاستلام
     </p>
   </main>
 
   <div class="sticky-bar">
     <div class="sticky-price">
-      100 حبة بـ <span>9 دراهم</span>
-      <span class="sticky-sub">توصيل مراكش: 10 دراهم</span>
+      صابون ورقي متنقل • 100 شريحة
+      <span class="sticky-sub">توصيل مراكش • الدفع عند الاستلام</span>
     </div>
     <a href="#order-form" class="sticky-btn">اطلب الآن</a>
   </div>
 
   <script>
     (function () {
-      const UNIT_PRICE = 9;
-      const DELIVERY_FEE = 10;
       const WHATSAPP_NUMBER = "212664280883";
 
       const images = [
         {
           src: "pic1jpg.jpeg",
-          caption: "رغوة غنية وسريعة الذوبان مع كيس شفاف يحتوي على 100 شريحة صابون على شكل زهور."
+          caption: "شرائح صابون ورقية خفيفة وسهلة الحمل في الجيب أو الحقيبة للاستخدام اليومي."
         },
         {
           src: "pic2jpg.jpeg",
-          caption: "قطعة صابون ورقية واحدة تكفي لغسل اليدين تحت الماء الجاري بسهولة."
+          caption: "تذوب بسرعة مع الماء لتمنحك رغوة لطيفة ونظافة فورية لليدين."
         },
         {
           src: "pic3jpg.jpeg",
-          caption: "حجم خفيف وعملي يرافقك في حقيبة اليد أو الجيب أو أثناء السفر."
+          caption: "مثالية للسفر، العمل، المدرسة، والرحلات اليومية دون فوضى أو تسرب."
         }
       ];
 
@@ -1004,8 +973,6 @@
       const quantitySelect = document.getElementById("quantity");
       const qtyChips = Array.from(document.querySelectorAll(".qty-chip"));
       const qtySummaryText = document.getElementById("qtySummaryText");
-      const itemsTotalText = document.getElementById("itemsTotalText");
-      const grandTotalText = document.getElementById("grandTotalText");
 
       function syncChips(qty) {
         qtyChips.forEach((chip) => {
@@ -1015,14 +982,10 @@
 
       function updateSummary() {
         const qty = parseInt(quantitySelect.value, 10) || 1;
-        const itemsTotal = qty * UNIT_PRICE;
-        const grandTotal = itemsTotal + DELIVERY_FEE;
         const boxLabel = qty === 1 ? "1 علبة" : qty + " علب";
-        qtySummaryText.textContent = boxLabel + " (" + (qty * 100) + " حبة)";
-        itemsTotalText.textContent = itemsTotal + " درهم";
-        grandTotalText.textContent = grandTotal + " درهم";
+        qtySummaryText.textContent = boxLabel + " (" + (qty * 100) + " شريحة)";
         syncChips(qty);
-        return { qty, itemsTotal, grandTotal };
+        return qty;
       }
 
       qtyChips.forEach((chip) => {
@@ -1042,24 +1005,21 @@
         const name = document.getElementById("customerName").value.trim();
         const phone = document.getElementById("customerPhone").value.trim();
         const neighborhood = document.getElementById("neighborhood").value.trim();
-        const { qty, itemsTotal, grandTotal } = updateSummary();
+        const qty = updateSummary();
 
         if (!name || !phone || !neighborhood) {
-          alert("المرجو تعبئة الاسم الكامل، رقم الهاتف، والحي في مراكش.");
+          alert("يرجى تعبئة الاسم الكامل، رقم الهاتف، والحي في مراكش.");
           return;
         }
 
         const message =
-          "طلب جديد - صابون الورق المحمول (100 حبة)\n" +
+          "طلب جديد - صابون ورقي متنقل (100 شريحة)\n" +
           "------------------------\n" +
-          "الاسم: " + name + "\n" +
-          "الهاتف: " + phone + "\n" +
+          "الاسم الكامل: " + name + "\n" +
+          "رقم الهاتف: " + phone + "\n" +
           "المدينة / الحي: مراكش - " + neighborhood + "\n" +
-          "الكمية: " + qty + " علبة (" + (qty * 100) + " حبة)\n" +
-          "ثمن العلب (9 د/علبة): " + itemsTotal + " درهم\n" +
-          "التوصيل داخل مراكش: " + DELIVERY_FEE + " درهم\n" +
-          "المجموع الكلي: " + grandTotal + " درهم\n" +
-          "الدفع: عند الاستلام";
+          "الكمية: " + qty + " علبة (" + (qty * 100) + " شريحة)\n" +
+          "طريقة الدفع: عند الاستلام";
 
         const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
         window.open(url, "_blank", "noopener,noreferrer");
